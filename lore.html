@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brawl Wiki — Lore</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a class="logo" href="index.html" aria-label="Retour au Hub">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path fill="currentColor" d="M32 6l22 18v30H10V24L32 6Zm0 8.6L16 27v19h32V27L32 14.6Z"/>
+        </svg>
+      </a>
+      <div class="brand-text">
+        <div class="title">Brawl Wiki</div>
+        <div class="subtitle">Lore</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a class="navlink" href="index.html">Hub</a>
+      <a class="navlink" href="personnages.html">Personnages</a>
+      <a class="navlink" href="maps.html">Maps</a>
+      <a class="navlink" href="modes.html">Modes</a>
+      <a class="navlink" href="builds.html">Builds</a>
+      <a class="navlink" href="collaborations.html">Collabs</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="grid-template-columns: 1fr;">
+      <div class="hero-left">
+        <h1>Lore</h1>
+        <p>
+          Page “dossiers” : théories, chronologie, indices. (Tout est neutre et fan-made.)
+        </p>
+
+        <div class="search">
+          <input id="searchInput" type="search" placeholder="Rechercher (ex: Starr Park, théorie…)" />
+          <button id="clearBtn" class="btn ghost" type="button">Effacer</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" id="cards">
+      <article class="card" data-keywords="starr park théorie indices vidéos">
+        <div class="card-title">Dossier : Starr Park (placeholder)</div>
+        <div class="card-desc">Résumé, indices, pistes, liens à ajouter.</div>
+        <div class="card-cta">Ouvrir →</div>
+      </article>
+
+      <article class="card" data-keywords="chronologie timeline événements">
+        <div class="card-title">Chronologie (placeholder)</div>
+        <div class="card-desc">Événements majeurs, saisons, éléments de contexte.</div>
+        <div class="card-cta">Ouvrir →</div>
+      </article>
+
+      <article class="card" data-keywords="trios familles relations">
+        <div class="card-title">Trios & relations (placeholder)</div>
+        <div class="card-desc">Groupes de brawlers, liens narratifs, zones.</div>
+        <div class="card-cta">Ouvrir →</div>
+      </article>
+
+      <article class="card" data-keywords="mystères symboles easter eggs">
+        <div class="card-title">Mystères & Easter eggs (placeholder)</div>
+        <div class="card-desc">Symboles, messages, détails cachés.</div>
+        <div class="card-cta">Ouvrir →</div>
+      </article>
+    </section>
+
+    <section class="about" style="margin-top:18px;">
+      <h2>Note</h2>
+      <p>
+        Si tu veux, je peux structurer ces dossiers en sous-pages “articles” (ex: <code>lore-starr-park.html</code>)
+        et ajouter une sidebar type wiki.
+      </p>
+    </section>
+
+    <footer class="footer">
+      <div><a href="index.html">← Retour Hub</a></div>
+      <div class="footer-right"><a href="personnages.html">Voir Personnages →</a></div>
+    </footer>
+  </main>
+
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearBtn");
+    const cards = Array.from(document.querySelectorAll("#cards .card"));
+    const normalize = (s) => (s||"").toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu,"");
+
+    function filter(){
+      const q = normalize(searchInput.value.trim());
+      cards.forEach(card => {
+        const kw = normalize(card.dataset.keywords || "");
+        const text = normalize(card.innerText);
+        const ok = !q || kw.includes(q) || text.includes(q);
+        card.classList.toggle("hidden", !ok);
+      });
+    }
+    searchInput.addEventListener("input", filter);
+    clearBtn.addEventListener("click", () => { searchInput.value=""; filter(); searchInput.focus(); });
+    filter();
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brawl Wiki — Maps</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a class="logo" href="index.html" aria-label="Retour Hub">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path fill="currentColor" d="M32 6l22 18v30H10V24L32 6Zm0 8.6L16 27v19h32V27L32 14.6Z"/>
+        </svg>
+      </a>
+      <div class="brand-text">
+        <div class="title">Brawl Wiki</div>
+        <div class="subtitle">Maps</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a class="navlink" href="index.html">Hub</a>
+      <a class="navlink" href="personnages.html">Personnages</a>
+      <a class="navlink" href="modes.html">Modes</a>
+      <a class="navlink" href="builds.html">Hyper/Gadgets/SP</a>
+      <a class="navlink" href="collaborations.html">Collaboration</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Maps</h1>
+      <p class="small">Statut : <span id="status">—</span></p>
+      <div class="search">
+        <input id="searchInput" type="search" placeholder="Rechercher une map…" />
+        <button id="clearBtn" class="btn ghost" type="button">Effacer</button>
+      </div>
+    </section>
+
+    <div id="list" class="list"></div>
+
+    <footer class="footer">
+      <div><a href="index.html">← Hub</a></div>
+      <div class="footer-right"><a href="modes.html">Voir Modes →</a></div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+  <script>window.BrawlWiki.loadMapsPage();</script>
+</body>
+</html>
